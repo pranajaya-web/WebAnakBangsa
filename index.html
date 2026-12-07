@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebAnakBangsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0a0a0f; 
+            font-family: 'Inter', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 15px;
+            padding-left: 10px; 
+            padding-right: 10px; 
+            
+            overflow: hidden; 
+            height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* --- HEADER DASHBOARD --- */
+        .header-dashboard {
+            background-color: #111116; 
+            border: 1px solid #2a2a35;
+            border-radius: 10px;
+            padding: 8px 12px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px; 
+        }
+
+        .kiri-header { display: flex; align-items: center; gap: 8px; }
+        .teks-header { display: flex; flex-direction: column; justify-content: center; }
+
+        .judul-header {
+            font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 1px;
+            display: flex; align-items: center; gap: 5px; transform: translateY(-3px); 
+        }
+
+        .kanji-air {
+            font-size: 14px; font-weight: 900; font-family: 'Arial Black', sans-serif;
+            color: #ffffff; margin-top: -2px; display: inline-block;
+        }
+
+        .subjudul-header { font-size: 10px; font-weight: 600; color: #888899; margin-left: 0px; }
+        .kanan-header { display: flex; align-items: center; gap: 8px; }
+
+        .kotak-display {
+            border: 1px solid #3a3a45; border-radius: 5px; padding: 3px 6px;
+            text-align: center; cursor: pointer; background-color: #1a1a22;
+        }
+
+        .teks-display-kecil { font-size: 7px; font-weight: 600; color: #888899; text-transform: uppercase; margin-bottom: 0px; }
+        .teks-display-besar { font-size: 10px; font-weight: 700; color: white; }
+
+        .tombol-garis-tiga {
+            border: 1px solid #3a3a45; border-radius: 5px; width: 32px; height: 32px; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 3px; cursor: pointer; background-color: #1a1a22;
+        }
+
+        .garis-tiga { width: 14px; height: 2px; background-color: white; border-radius: 2px; }
+
+        /* --- BANNER VIDEO SECTION (RGB) --- */
+        .banner-container {
+            width: 100%; 
+            height: 180px; 
+            border-radius: 12px; 
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 15px; 
+            
+            border: 2px solid transparent;
+            background: linear-gradient(#0a0a0f, #0a0a0f) padding-box, 
+                        linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff, #ff0000) border-box;
+            background-size: 200% 100%; 
+            animation: putarPelangi 3s linear infinite;
+        }
+
+        .video-banner {
+            width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; 
+        }
+
+        .banner-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 12px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            box-sizing: border-box; z-index: 2;
+            }
+
+        .banner-atas { display: flex; justify-content: space-between; align-items: center; }
+
+        .status-online {
+            display: flex; align-items: center; gap: 6px; background-color: rgba(0, 0, 0, 0.4); 
+            padding: 3px 8px; border-radius: 12px; border: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .titik-hijau {
+            width: 6px; height: 6px; background-color: #00FF00; border-radius: 50%;
+            box-shadow: 0 0 8px #00FF00, 0 0 12px #00FF00; 
+        }
+
+        .teks-online { font-size: 8px; font-weight: 700; color: #ffffff; letter-spacing: 0.5px; text-transform: uppercase; }
+        .teks-sistem { font-size: 9px; font-weight: 600; color: #aaaaaa; letter-spacing: 1px; text-transform: uppercase; text-shadow: 1px 1px 2px black; }
+        .banner-bawah { display: flex; flex-direction: column; }
+        .banner-judul-area { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+
+        .logo-x-text {
+            width: 35px; height: 35px; background-color: #333333; border: 2px solid #00FF00; 
+            border-radius: 8px; display: flex; justify-content: center; align-items: center;
+            font-size: 20px; color: #00FF00; box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); text-shadow: 0 0 5px #00FF00; 
+        }
+
+        .judul-besar { font-size: 20px; font-weight: 700; color: white; text-shadow: 2px 2px 4px black; letter-spacing: 0.5px; }
+        .teks-dev { font-size: 10px; font-weight: 600; color: #cccccc; text-shadow: 1px 1px 2px black; }
+
+        /* --- TEKS SELAMAT DATANG --- */
+        .wadah-selamat-datang { margin-bottom: 15px; }
+
+        .kotak-teks-animasi {
+            border: 1px dashed #555566;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            background-color: transparent;
+        }
+
+        .teks-welcome {
+            font-size: 12px; font-weight: 700; color: #ffffff; text-align: left;
+            line-height: 1.4; font-family: 'Inter', sans-serif;
+        }
+
+        .baris { display: inline-block; clip-path: inset(0 100% 0 0); }
+        .baris-1 { animation: sapuKanan 6s infinite; }
+        .baris-2 { animation: sapuKanan 6s infinite; animation-delay: 0.5s; }
+
+        @keyframes sapuKanan {
+            0% { clip-path: inset(0 100% 0 0); }
+            33.3% { clip-path: inset(0 0 0 0); }
+            66.6% { clip-path: inset(0 0 0 0); }
+            100% { clip-path: inset(0 0 0 100%); }
+        }
+
+        .teks-developer-bawah {
+            font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+            color: #888899; text-align: left; padding-left: 2px;
+        }
+
+        /* --- CSS TOMBOL MEDSOS --- */
+        .wadah-medsos {
+            display: flex;
+            flex-direction: row; 
+            justify-content: space-between; 
+            gap: 10px; 
+            margin-top: 25px; 
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .tombol-medsos {
+            flex: 1; 
+            border-radius: 8px;
+            padding: 12px 5px;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            color: white; 
+            position: relative; 
+        }
+
+        .tombol-medsos.wa { background-color: #25D366; border: 2px solid #1EBE5D; }
+        .tombol-medsos.wa:hover { background-color: #1EBE5D; }
+        .tombol-medsos.tiktok { background-color: #000000; border: 2px solid #333333; }
+        .tombol-medsos.tiktok:hover { background-color: #333333; }
+        .tombol-medsos.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border: 2px solid #dc2743; }
+        .tombol-medsos.ig:active { animation: getarTerus 0.2s infinite; }
+
+        @keyframes getarTerus {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(3deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-3deg) scale(1.05); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .teks-error-ig {
+            position: absolute; top: -25px; left: 50%; transform: translateX(-50%);
+            background-color: #ff0000; color: white; padding: 2px 8px;
+            border-radius: 5px; font-size: 10px; white-space: nowrap;
+            font-weight: bold; opacity: 0; pointer-events: none; 
+        }
+
+        .teks-error-ig.tampil { opacity: 1; animation: munculHilang 3s forwards; }
+
+        @keyframes munculHilang {
+            0% { opacity: 0; top: -15px; }
+            10% { opacity: 1; top: -25px; }
+            80% { opacity: 1; top: -25px; }
+            100% { opacity: 0; top: -35px; }
+        }
+
+        .judul-medsos {
+            text-align: left; font-size: 14px; font-weight: 700;
+            color: #888899; margin-top: 10px; margin-bottom: 20px;
+            font-family: 'Inter', sans-serif; padding-left: 2px; 
+            animation: kedipPelan 3s infinite ease-in-out;
+        }
+
+        @keyframes kedipPelan {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes putarPelangi {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+                /* ========================================= */
+        /* --- TOMBOL PRANK (STYLE BARU CYBERPUNK) --- */
+        /* ========================================= */
+        .tombol-prank {
+            background: linear-gradient(135deg, #0b0b1a 0%, #1a1a35 100%);
+            color: #00FFFF; 
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 15px 25px;
+            border-radius: 0; 
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 180px;
+            margin-bottom: 20px;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+            text-align: center;
+            transition: all 0.1s ease;
+            position: relative;
+            
+            border: 2px solid #00FFFF;
+            box-shadow: 0 0 10px #00FFFF, inset 0 0 10px #00FFFF;
+        }
+
+        .tombol-prank:hover {
+            background: #00FFFF;
+            color: #0b0b1a;
+            box-shadow: 0 0 20px #00FFFF, inset 0 0 20px #00FFFF;
+        }
+
+        .tombol-prank:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 5px #00FFFF, inset 0 0 15px #00FFFF;
+        }
+
+        /* --- FOOTER WATERMARK --- */
+        .footer-watermark {
+            text-align: center; font-family: 'Inter', sans-serif;
+            font-size: 13px; font-weight: 600; color: #aaaaaa; 
+            margin-top: 37px; margin-bottom: 10px; letter-spacing: 0.5px;
+        }
+
+        /* ========================================= */
+        /* --- OVERLAY PERINGATAN VIRUS --- */
+        /* ========================================= */
+        #overlayPeringatan {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(0, 0, 0, 0.85); 
+            z-index: 9999;
+            justify-content: center; align-items: center;
+            flex-direction: column; text-align: center;
+            padding: 20px; box-sizing: border-box;
+        }
+
+        #teksHitungMundur {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: 150px; font-weight: 900; color: #ffffff;
+            text-shadow: none; border: none;
+            position: absolute; 
+        }
+
+        .masuk-kiri { animation: dariKiri 0.5s ease-out forwards; }
+        .masuk-kanan { animation: dariKanan 0.5s ease-out forwards; }
+        .masuk-jumpscare { animation: dariBelakang 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes dariKiri {
+            0% { transform: translateX(-100vw) scale(1); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        @keyframes dariKanan {
+            0% { transform: translateX(100vw) scale(1); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        @keyframes dariBelakang {
+            0% { transform: scale(0.1); opacity: 0; }
+            80% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        #layarPerang {
+            display: none; background-color: #cc0000; 
+            width: 100%; height: 100%; justify-content: center; align-items: center;
+            flex-direction: column; animation: kedipMerah 0.5s infinite alternate; 
+        }
+
+        @keyframes kedipMerah {
+            0% { background-color: #cc0000; }
+            100% { background-color: #880000; }
+        }
+
+        .kotak-perang {
+            background-color: #000000; border: 4px solid #ffff00; 
+            padding: 20px; width: 90%; max-width: 400px;
+            box-shadow: 0 0 30px #ffff00; position: relative;
+        }
+
+        .kotak-perang::before, .kotak-perang::after {
+            content: '/// SYSTEM FAILURE ///'; position: absolute;
+            font-size: 10px; color: #ff0000; font-weight: bold;
+        }
+        .kotak-perang::before { top: 5px; left: 5px; }
+        .kotak-perang::after { bottom: 5px; right: 5px; }
+
+        .judul-perang {
+            color: #ffff00; font-size: 24px; font-weight: bold;
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px;
+            animation: kedipTeks 1s infinite;
+        }
+
+        @keyframes kedipTeks {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .teks-perang { color: #ffffff; font-size: 14px; line-height: 1.6; text-align: left; margin-bottom: 20px; }
+        .ikon-bahaya { font-size: 60px; color: #ff0000; animation: putarBahaya 2s linear infinite; }
+
+        @keyframes putarBahaya {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER DASHBOARD -->
+        <div class="header-dashboard">
+            <div class="kiri-header">
+                <div class="teks-header">
+                    <div class="judul-header"><span class="kanji-air">水 -</span> Website Xacyx</div>
+                    <div class="subjudul-header">VVIP • Dev Prana • informasi</div>
+                </div>
+            </div>
+            <div class="kanan-header">
+                <div class="kotak-display">
+                    <div class="teks-display-kecil">Display Mode</div>
+                    <div class="teks-display-besar">brutal</div>
+                </div>
+                <div class="tombol-garis-tiga">
+                    <div class="garis-tiga"></div>
+                    <div class="garis-tiga"></div>
+                    <div class="garis-tiga"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BANNER SECTION -->
+        <div class="banner-container">
+            <video class="video-banner" autoplay loop muted playsinline>
+                <source src="https://files.catbox.moe/z4d3yz.mp4" type="video/mp4">
+            </video>
+
+            <div class="banner-overlay">
+                <div class="banner-atas">
+                    <div class="status-online">
+                        <div class="titik-hijau"></div>
+                        <div class="teks-online">Anda Sedang Online</div>
+                    </div>
+                    <div class="teks-sistem">Video Sistem • 01</div>
+                </div>
+
+                <div class="banner-bawah">
+                    <div class="banner-judul-area">
+                        <div class="logo-x-text">☠</div>
+                        <div class="judul-besar">Web Anak Bangsa☠</div>
+                    </div>
+                    <div class="teks-dev">Developer • Prana</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WADAH TEKS SELAMAT DATANG -->
+        <div class="wadah-selamat-datang">
+            <div class="kotak-teks-animasi">
+                <div class="teks-welcome">
+                    <div class="baris baris-1">NO SYSTEM IS SAFE • PRANA-X WAS HERE ☠</div>
+                    <div class="baris baris-2"> </div>
+                </div>
+            </div>
+            <div class="teks-developer-bawah">• kalian bisa hubungi admin di bawah, jika ada bug ya</div>
+        </div>
+
+        <!-- AREA MEDSOS -->
+        <div class="wadah-medsos">
+            <a href="https://wa.me/6285141165329?text=bagus%20banget%20web%20lu,%20bro!" target="_blank" class="tombol-medsos wa">💬 WA</a>
+            <a href="https://tiktok.com/@prana_suka_susu" target="_blank" class="tombol-medsos tiktok">🎵 TikTok</a>
+            <a href="#" class="tombol-medsos ig" onclick="munculkanPesanIG(event)">
+                <span class="teks-error-ig" id="pesanIG">prana ga punya</span>📸 IG
+            </a>
+        </div>
+
+        <div class="judul-medsos">• INI MEDIA SOSIAL-NYA!</div>
+        
+        <!-- TOMBOL PRANK BARU -->
+        <button class="tombol-prank" onclick="mulaiHitung()">cobain disini ➔</button>
+
+        <!-- FOOTER WATERMARK -->
+        <div class="footer-watermark">© 2026 Web Xacyx - Dibuat dengan ❤️ oleh Prana:)</div>
+    </div>
+
+    <!-- OVERLAY PERINGATAN (DILUAR CONTAINER) -->
+    <div id="overlayPeringatan">
+        <!-- FASE 1: HITUNG MUNDUR -->
+        <div id="teksHitungMundur">3</div>
+        
+        <!-- FASE 2: PERINGATAN VIRUS -->
+        <div id="layarPerang">
+            <div class="kotak-perang">
+                <div class="judul-perang">⚠ SYSTEM CRITICAL ERROR ⚠</div>
+                <div class="teks-perang">
+                    > HOST TERINFEKSI MALWARE.<br>
+                    > AKSES DATA DIBLOKIR.<br>
+                    > MENGAMBIL ALIH SISTEM... [100%]<br>
+                    > KAMERA DAN MIKROFON AKTIF.<br><br>
+                    <span style="color:#ffff00;">JANGAN TUTUP HALAMAN INI ATAU PERANGKAT AKAN RUSAK PERMANEN!</span>
+                </div>
+                <div class="ikon-bahaya">☠</div>
+            </div>
+        </div>
+    </div>
+    
+    
+                 <!-- JAVASCRIPT -->
+    <script>
+        function munculkanPesanIG(event) {
+            event.preventDefault(); 
+            var pesan = document.getElementById("pesanIG");
+            pesan.classList.remove("tampil");
+            setTimeout(function() { pesan.classList.add("tampil"); }, 10);
+            setTimeout(function() { pesan.classList.remove("tampil"); }, 3000);
+        }
+
+        function mulaiHitung() {
+            var overlay = document.getElementById("overlayPeringatan");
+            var hitung = document.getElementById("teksHitungMundur");
+            var layarPerang = document.getElementById("layarPerang");
+
+            overlay.style.display = "flex";
+            layarPerang.style.display = "none";
+            hitung.style.display = "block";
+
+            var detik = 3;
+            
+            function updateAngka() {
+                hitung.innerText = detik;
+                hitung.className = ""; 
+                
+                if (detik === 3) {
+                    hitung.classList.add("masuk-kiri");
+                } else if (detik === 2) {
+                    hitung.classList.add("masuk-kanan");
+                } else if (detik === 1) {
+                    hitung.classList.add("masuk-jumpscare");
+                }
+
+                detik--;
+
+                if (detik >= 0) {
+                    setTimeout(updateAngka, 1000);
+                } else {
+                    hitung.style.display = "none";
+                    layarPerang.style.display = "flex";
+                }
+            }
+            updateAngka();
+        }
+    </script>
+
+</body>
+</html>
